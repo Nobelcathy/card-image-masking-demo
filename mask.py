@@ -8,7 +8,10 @@ from PIL import Image, ImageDraw
 
 PAN = re.compile(r"(?<!\d)\d(?:[ -]?\d){12,18}(?!\d)")
 EXPIRY = re.compile(r"(?<![\d/])(?:0[1-9]|1[0-2])/(?:\d{4}|\d{2})(?![\d/])")
-CVV = re.compile(r"\b(?:CVV2?|CVC2?)\b\s*[:\-]?\s*(\d{3,4})(?!\d)", re.IGNORECASE)
+CVV = re.compile(
+    r"\b(?:CVV2?|CVC2?|CVWV|CVW|CWW)\b\s*[:\-]?\s*(\d{3,4})(?!\d)",
+    re.IGNORECASE
+)
 
 
 def luhn_valid(number: str) -> bool:
